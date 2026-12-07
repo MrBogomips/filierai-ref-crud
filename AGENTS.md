@@ -27,6 +27,9 @@ only when `./check.sh` passes locally on a clean checkout.
 
 - Write the test first, see it fail, then write the code that makes it pass.
 - Tests use xUnit v3. HTTP endpoints are tested in-process with `Microsoft.AspNetCore.Mvc.Testing`.
+- Tests run on Microsoft.Testing.Platform, opted in through `global.json`; run them with
+  `dotnet test --solution FilieraiRefCrud.slnx`. Do not add the VSTest packages (`Microsoft.NET.Test.Sdk`,
+  `xunit.runner.visualstudio`).
 
 ## Git and pull requests
 
