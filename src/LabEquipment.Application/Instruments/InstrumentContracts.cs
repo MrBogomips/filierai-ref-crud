@@ -53,5 +53,7 @@ public sealed record InstrumentResponse(
         new(i.Id, i.Name, i.SerialNumber, i.Manufacturer, i.Model, i.SiteId, i.Status, i.CommissionedOn);
 }
 
-/// <summary>What to search instruments by: text in the name or serial number, site, status. All optional.</summary>
+/// <summary>
+/// What to search instruments by: text in the name, serial number, manufacturer or model, site, status. All optional.
+/// </summary>
 public sealed record InstrumentFilter(string? Text, Guid? SiteId, InstrumentStatus? Status);
