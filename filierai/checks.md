@@ -40,11 +40,31 @@ checks:
     runs: "reviewer: eng-skills:documentation-reviewer"
     type: inferential
     decisions: [dh-0006]
+  - id: c-contract-drift
+    when_touching: ["src/LabEquipment.Api/**", "src/LabEquipment.Application/**/*Contracts.cs", "contract/**", ".eng-skills/api-design.md", ".eng-skills/api-design/**"]
+    runs: "python3 .eng-skills/api-design/api_contract.py drift"
+    type: computational
+    decisions: [dh-0011]
+  - id: c-contract-compat
+    when_touching: ["src/LabEquipment.Api/**", "src/LabEquipment.Application/**/*Contracts.cs", "contract/**"]
+    runs: "python3 .eng-skills/api-design/api_contract.py compat"
+    type: computational
+    decisions: [dh-0011]
+  - id: c-contract-errors
+    when_touching: ["src/LabEquipment.Api/**", "contract/**"]
+    runs: "python3 .eng-skills/api-design/api_contract.py errors"
+    type: computational
+    decisions: [dh-0011]
+  - id: c-review-api
+    when_touching: ["src/LabEquipment.Api/Endpoints/**", "src/LabEquipment.Application/**/*Contracts.cs", "contract/**"]
+    runs: "reviewer: eng-skills:api-reviewer"
+    type: inferential
+    decisions: [dh-0011]
 structural:
   - category: data-schema
     when_touching: ["src/LabEquipment.Infrastructure/Persistence/Migrations/**", "src/LabEquipment.Infrastructure/Persistence/Configurations.cs"]
   - category: public-contracts
-    when_touching: ["src/LabEquipment.Api/Endpoints/**", "src/LabEquipment.Application/**/*Contracts.cs"]
+    when_touching: ["src/LabEquipment.Api/Endpoints/**", "src/LabEquipment.Application/**/*Contracts.cs", "contract/**"]
   - category: transaction-boundaries
     when_touching: ["src/LabEquipment.Infrastructure/Stores/**", "src/LabEquipment.Application/**/*Service.cs"]
   - category: security-authorization

@@ -2,7 +2,7 @@
 pattern: persistence-errors
 rules: [CA-D2]
 reference: src/LabEquipment.Infrastructure/Stores/RecordStore.cs:21
-commit: 15e628e
+commit: ea30ecb
 area: backend
 status: confirmed
 adr: [docs/adr/0001-layers-and-direct-data-access.md]
