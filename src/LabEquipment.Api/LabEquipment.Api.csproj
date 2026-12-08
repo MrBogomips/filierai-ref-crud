@@ -4,10 +4,14 @@
     <!-- Doc comments feed the OpenAPI document; not every public member needs one. -->
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <!-- The build writes the OpenAPI document to contract/openapi.json; it is committed with the code. -->
+    <OpenApiDocumentsDirectory>$(MSBuildProjectDirectory)/../../contract</OpenApiDocumentsDirectory>
+    <OpenApiGenerateDocumentsOptions>--file-name openapi</OpenApiGenerateDocumentsOptions>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.Extensions.ApiDescription.Server" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>

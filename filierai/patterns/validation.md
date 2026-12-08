@@ -2,7 +2,7 @@
 pattern: validation
 rules: [CA-A2]
 reference: src/LabEquipment.Application/Instruments/InstrumentContracts.cs:5
-commit: 15e628e
+commit: ea30ecb
 area: backend
 status: confirmed
 adr: [docs/adr/0001-layers-and-direct-data-access.md]

@@ -4,6 +4,7 @@ using LabEquipment.Application.Instruments;
 using LabEquipment.Application.Maintenance;
 using LabEquipment.Application.Sites;
 using LabEquipment.Infrastructure;
+using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,8 +19,40 @@ builder.Services.AddScoped<MaintenanceService>();
 builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.Converters.Add(new JsonStringEnumConverter(allowIntegerValues: false)));
 builder.Services.AddValidation();
-builder.Services.AddProblemDetails();
-builder.Services.AddOpenApi();
+builder.Services.AddProblemDetails(options => options.CustomizeProblemDetails = context =>
+{
+    // Every error body carries a stable code; the ones written by the framework get theirs here.
+    var problem = context.ProblemDetails;
+    if (!problem.Extensions.ContainsKey(ErrorCodes.Member))
+    {
+        problem.Extensions[ErrorCodes.Member] = problem is HttpValidationProblemDetails
+            ? ErrorCodes.ValidationFailed
+            : ErrorCodes.ForStatus(problem.Status);
+    }
+});
+builder.Services.AddOpenApi(options =>
+{
+    options.AddSchemaTransformer(ErrorCodes.AddToSchema);
+    options.AddSchemaTransformer(RequiredFields.AlignSchema);
+    options.AddDocumentTransformer(RequiredFields.AlignDocument);
+    options.AddOperationTransformer((operation, _, _) =>
+    {
+        // Any operation can fail with an unhandled error, answered with the same body.
+        operation.Responses ??= [];
+        operation.Responses.TryAdd("500", new OpenApiResponse
+        {
+            Description = "Internal Server Error",
+            Content = new Dictionary<string, OpenApiMediaType>
+            {
+                ["application/problem+json"] = new()
+                {
+                    Schema = new OpenApiSchemaReference("ProblemDetails"),
+                },
+            },
+        });
+        return Task.CompletedTask;
+    });
+});
 builder.Services.AddHealthChecks();
 
 var app = builder.Build();

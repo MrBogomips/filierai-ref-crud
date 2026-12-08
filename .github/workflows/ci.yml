@@ -25,3 +25,31 @@ jobs:
 
       - name: Build and test
         run: ./check.sh
+
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+
+      - name: Install oasdiff
+        run: go install github.com/oasdiff/oasdiff@v1.42.0
+
+      - name: Contract equals the code
+        run: python3 .eng-skills/api-design/api_contract.py drift
+
+      - name: Contract does not break clients
+        run: python3 .eng-skills/api-design/api_contract.py --base "origin/${{ github.base_ref || 'main' }}" compat
+
+      - name: Errors use one format
+        run: python3 .eng-skills/api-design/api_contract.py errors

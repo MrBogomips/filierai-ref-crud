@@ -12,9 +12,10 @@ internal static class SiteEndpoints
     {
         var sites = app.MapGroup("/sites").WithTags("Sites");
 
-        sites.MapGet("/", async (SiteService service, CancellationToken ct) =>
-            TypedResults.Ok(await service.ListAsync(ct)))
-            .WithName("ListSites");
+        sites.MapGet("/", async ([AsParameters] SiteListQuery query, SiteService service, CancellationToken ct) =>
+            TypedResults.Ok(await service.ListAsync(query.ToPageRequest(), ct)))
+            .WithName("ListSites")
+            .ProducesValidationProblem();
 
         sites.MapGet("/{id:guid}", async Task<IResult> (Guid id, SiteService service, CancellationToken ct) =>
             await service.GetAsync(id, ct) is { } site ? TypedResults.Ok(site) : Problem(Failure.NotFound))
