@@ -11,15 +11,20 @@ internal static class Builders
         client.CreateAndRead<SiteResponse>("/sites", new { name = name ?? Unique.Name("site"), address = "Building A" });
 
     public static async Task<InstrumentResponse> CreateInstrument(
-        this HttpClient client, Guid? siteId = null, string? name = null, string status = "InService")
+        this HttpClient client,
+        Guid? siteId = null,
+        string? name = null,
+        string status = "InService",
+        string? manufacturer = "Acme",
+        string? model = "X1")
     {
         var site = siteId ?? (await client.CreateSite()).Id;
         return await client.CreateAndRead<InstrumentResponse>("/instruments", new
         {
             name = name ?? Unique.Name("instrument"),
             serialNumber = Unique.Name("SN"),
-            manufacturer = "Acme",
-            model = "X1",
+            manufacturer,
+            model,
             siteId = site,
             status,
             commissionedOn = "2024-03-01",

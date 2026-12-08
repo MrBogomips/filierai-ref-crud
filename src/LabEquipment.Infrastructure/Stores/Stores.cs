@@ -23,7 +23,10 @@ internal sealed class InstrumentStore(LabDbContext context) : RecordStore<Instru
         {
             var pattern = Like.Containing(filter.Text.Trim());
             query = query.Where(i =>
-                EF.Functions.Like(i.Name, pattern, Like.Escape) || EF.Functions.Like(i.SerialNumber, pattern, Like.Escape));
+                EF.Functions.Like(i.Name, pattern, Like.Escape)
+                || EF.Functions.Like(i.SerialNumber, pattern, Like.Escape)
+                || (i.Manufacturer != null && EF.Functions.Like(i.Manufacturer, pattern, Like.Escape))
+                || (i.Model != null && EF.Functions.Like(i.Model, pattern, Like.Escape)));
         }
 
         if (filter.SiteId is { } siteId)

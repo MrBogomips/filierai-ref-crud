@@ -44,6 +44,18 @@ model needs a migration, which `MigrationsTests` checks:
 dotnet ef migrations add <Name> --project src/LabEquipment.Infrastructure --output-dir Persistence/Migrations
 ```
 
+## Architecture decisions
+
+Decisions about the product are ADRs in `docs/adr/`, kept with the eng-skills `adr` skill. Read the index,
+`docs/adr/README.md`, before changing the layers, the data access or the API contract.
+
+## FilierAI
+
+`filierai/` holds the project's FilierAI setup: roles, decisions, patterns, interview answers and the checks map.
+Before writing code, read the decisions and the patterns that concern the change, and run the checks
+`filierai/checks.md` selects for the paths it touches. Validate the folder with `filierai project check`.
+Implementation needs `opus` or a more capable model (`filierai/decisions/dh-0007.md`).
+
 ## Tests
 
 - Write the test first, see it fail, then write the code that makes it pass.

@@ -9,7 +9,10 @@ namespace LabEquipment.Api.Endpoints;
 
 public sealed record InstrumentSearchQuery
 {
-    /// <summary>Text contained in the name or the serial number, ignoring the case of ASCII letters.</summary>
+    /// <summary>
+    /// Text contained in the name, the serial number, the manufacturer or the model, ignoring the case of ASCII
+    /// letters, with <c>%</c> and <c>_</c> matched literally.
+    /// </summary>
     public string? Text { get; init; }
 
     /// <summary>Only the instruments located at this site.</summary>

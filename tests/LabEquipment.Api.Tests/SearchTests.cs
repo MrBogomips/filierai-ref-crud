@@ -65,6 +65,20 @@ public sealed class SearchTests(ApiFactory factory) : IClassFixture<ApiFactory>
     }
 
     [Fact]
+    public async Task Instruments_are_filtered_by_text_in_manufacturer_or_model_ignoring_case()
+    {
+        var token = Guid.NewGuid().ToString("N")[..10];
+        var byManufacturer = await _client.CreateInstrument(name: "Balance", manufacturer: $"Maker {token.ToUpperInvariant()}");
+        var byModel = await _client.CreateInstrument(name: "Centrifuge", model: $"Series {token.ToUpperInvariant()}");
+        await _client.CreateInstrument(name: "Autoclave", manufacturer: null, model: null);
+
+        using var response = await _client.Get($"/instruments?text={token}");
+
+        var page = await response.Read<Page<InstrumentResponse>>();
+        Assert.Equal([byManufacturer.Id, byModel.Id], page.Items.Select(i => i.Id));
+    }
+
+    [Fact]
     public async Task Text_filter_treats_wildcards_literally()
     {
         await _client.CreateInstrument(name: "Plain name");
