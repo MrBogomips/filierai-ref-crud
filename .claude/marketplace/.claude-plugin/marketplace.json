@@ -1,5 +1,4 @@
 {
-  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "filierai-ref-crud",
   "description": "The plugin versions this reference project is configured with, each pinned to a commit.",
   "owner": {
