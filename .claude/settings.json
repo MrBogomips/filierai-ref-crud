@@ -1,0 +1,15 @@
+{
+  "extraKnownMarketplaces": {
+    "filierai-ref-crud": {
+      "source": {
+        "source": "directory",
+        "path": "./.claude/marketplace"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "eng-skills@filierai-ref-crud": true,
+    "sec-skills@filierai-ref-crud": true,
+    "ops-skills@filierai-ref-crud": true
+  }
+}

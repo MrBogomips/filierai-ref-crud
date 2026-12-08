@@ -1,0 +1,38 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "filierai-ref-crud",
+  "description": "The plugin versions this reference project is configured with, each pinned to a commit.",
+  "owner": {
+    "name": "Giovanni Costagliola"
+  },
+  "plugins": [
+    {
+      "name": "eng-skills",
+      "description": "Engineering skills: architecture decision records, clean architecture, technical writing, CI/CD pipelines.",
+      "source": {
+        "source": "github",
+        "repo": "MrBogomips/eng-skills",
+        "ref": "eng-skills--v0.9.0",
+        "sha": "11b75e4b0809476f9c5ef4e72a96e81652b96230"
+      }
+    },
+    {
+      "name": "sec-skills",
+      "description": "Security skills: supply chain.",
+      "source": {
+        "source": "github",
+        "repo": "MrBogomips/sec-skills",
+        "sha": "5cdb4c57858f1cf8756482eccae7e4c99840791d"
+      }
+    },
+    {
+      "name": "ops-skills",
+      "description": "Operations skills: delivery pipelines.",
+      "source": {
+        "source": "github",
+        "repo": "MrBogomips/ops-skills",
+        "sha": "8b90aadfbfc646db4655eb8fe868d355e3d17861"
+      }
+    }
+  ]
+}
