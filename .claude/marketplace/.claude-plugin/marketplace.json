@@ -11,8 +11,8 @@
       "source": {
         "source": "github",
         "repo": "MrBogomips/eng-skills",
-        "ref": "eng-skills--v0.9.0",
-        "sha": "11b75e4b0809476f9c5ef4e72a96e81652b96230"
+        "ref": "eng-skills--v0.10.0",
+        "sha": "6ebf05e189bf165b0a2c8578611eb65943a5068f"
       }
     },
     {
@@ -21,7 +21,7 @@
       "source": {
         "source": "github",
         "repo": "MrBogomips/sec-skills",
-        "sha": "5cdb4c57858f1cf8756482eccae7e4c99840791d"
+        "sha": "3ceb5360764739c2b404b872525447ccd26b382a"
       }
     },
     {
