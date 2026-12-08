@@ -13,6 +13,8 @@ requests. The repository is public.
 
 - .NET SDK pinned in `global.json`. CI installs the SDK from that same file.
 - Solution: `FilieraiRefCrud.slnx`. Production code lives under `src/`, tests under `tests/`.
+- Package versions live only in `Directory.Packages.props`; shared build settings, warnings as errors included,
+  in `Directory.Build.props`. The EF Core tool is a local tool pinned in `dotnet-tools.json`.
 
 ## Check command
 
@@ -20,16 +22,44 @@ requests. The repository is public.
 ./check.sh
 ```
 
-It restores, builds in Release and runs every test. CI runs exactly this script, so a change is ready for review
-only when `./check.sh` passes locally on a clean checkout.
+It restores, verifies formatting, builds in Release and runs every test. CI runs exactly this script, so a change
+is ready for review only when `./check.sh` passes locally on a clean checkout.
+
+## Layers
+
+Three projects, references pointing inwards only; `ArchitectureTests` fails on a reference the wrong way.
+
+- `LabEquipment.Application`: no EF Core, no ASP.NET Core. Validation lives as attributes on the request
+  contracts and runs in the request pipeline, not in the services.
+- `LabEquipment.Infrastructure`: a store commits each change in one statement (`SaveChanges` for inserts and
+  updates, `ExecuteDelete` for deletes) and translates constraint violations into a `Failure`. Other database
+  errors propagate and surface as 500.
+- `LabEquipment.Api`: reaches the data only through the services, and maps a `Failure` to a problem details
+  response.
+
+Data access is direct: no repository or unit-of-work abstraction, no mediator, no domain model. A change to the
+model needs a migration, which `MigrationsTests` checks:
+
+```sh
+dotnet ef migrations add <Name> --project src/LabEquipment.Infrastructure --output-dir Persistence/Migrations
+```
 
 ## Tests
 
 - Write the test first, see it fail, then write the code that makes it pass.
-- Tests use xUnit v3. HTTP endpoints are tested in-process with `Microsoft.AspNetCore.Mvc.Testing`.
+- Tests use xUnit v3. HTTP endpoints are tested in-process with `Microsoft.AspNetCore.Mvc.Testing`, through
+  `ApiFactory`, on a migrated in-memory SQLite database. Do not use the EF Core in-memory provider: it does not
+  enforce the foreign keys and unique constraints the API relies on.
 - Tests run on Microsoft.Testing.Platform, opted in through `global.json`; run them with
   `dotnet test --solution FilieraiRefCrud.slnx`. Do not add the VSTest packages (`Microsoft.NET.Test.Sdk`,
   `xunit.runner.visualstudio`).
+
+## Plugins
+
+The project is configured with plugins pinned in its own marketplace and enabled in `.claude/settings.json`. Move a
+pin by changing its `sha` (and `ref`, for a release tag) in `.claude/marketplace/.claude-plugin/marketplace.json`.
+`PluginPinsTests` fails unless every listed plugin is a GitHub source pinned to a full commit SHA and the enabled
+plugins are exactly the listed ones.
 
 ## Git and pull requests
 

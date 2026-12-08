@@ -1,6 +1,8 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/LabEquipment.Api/LabEquipment.Api.csproj" />
+    <Project Path="src/LabEquipment.Application/LabEquipment.Application.csproj" />
+    <Project Path="src/LabEquipment.Infrastructure/LabEquipment.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/LabEquipment.Api.Tests/LabEquipment.Api.Tests.csproj" />
