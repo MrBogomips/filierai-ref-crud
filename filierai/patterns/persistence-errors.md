@@ -2,7 +2,7 @@
 pattern: persistence-errors
 rules: [CA-D2]
 reference: src/LabEquipment.Infrastructure/Stores/RecordStore.cs:21
-commit: 7f6112f
+commit: 15e628e
 area: backend
 status: confirmed
 adr: [docs/adr/0001-layers-and-direct-data-access.md]
@@ -27,4 +27,4 @@ a new ADR first.
 
 ## Notes
 
-Searches build the query in the store and page it with `PageAsync`, ordered by a stable key (`Stores.cs:39`).
+Searches build the query in the store and page it with `PageAsync`, ordered by a stable key (`Stores.cs:42`).

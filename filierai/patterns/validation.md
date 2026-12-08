@@ -2,7 +2,7 @@
 pattern: validation
 rules: [CA-A2]
 reference: src/LabEquipment.Application/Instruments/InstrumentContracts.cs:5
-commit: 7f6112f
+commit: 15e628e
 area: backend
 status: confirmed
 adr: [docs/adr/0001-layers-and-direct-data-access.md]
@@ -26,4 +26,6 @@ serial number comes back from the database as a `Failure`.
 
 ## Notes
 
+Query-parameter contracts are the exception: they are public records in `src/LabEquipment.Api/Endpoints/Paging.cs`,
+because the validation generator covers public types only, and take their bounds from `PageRequest` in Application.
 Enumerations travel as names only (`JsonStringEnumConverter(allowIntegerValues: false)`).
