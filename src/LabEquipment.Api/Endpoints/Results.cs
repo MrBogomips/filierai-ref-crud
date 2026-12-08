@@ -18,17 +18,25 @@ internal static class FailureResults
         string? inUse = null) => failure switch
         {
             Failure.NotFound => TypedResults.Problem(
-                statusCode: StatusCodes.Status404NotFound, title: $"The {resource} does not exist."),
+                statusCode: StatusCodes.Status404NotFound,
+                title: $"The {resource} does not exist.",
+                extensions: Code(failure)),
             Failure.MissingReference when reference is { } r => TypedResults.ValidationProblem(
-                new Dictionary<string, string[]> { [r.Field] = [$"The {r.Resource} does not exist."] }),
+                new Dictionary<string, string[]> { [r.Field] = [$"The {r.Resource} does not exist."] },
+                extensions: Code(failure)),
             Failure.Duplicate => TypedResults.Problem(
                 statusCode: StatusCodes.Status409Conflict,
-                title: $"Another {resource} already has this {duplicate ?? "value"}."),
+                title: $"Another {resource} already has this {duplicate ?? "value"}.",
+                extensions: Code(failure)),
             Failure.InUse => TypedResults.Problem(
                 statusCode: StatusCodes.Status409Conflict,
-                title: $"The {resource} still has {inUse ?? "dependent records"}."),
+                title: $"The {resource} still has {inUse ?? "dependent records"}.",
+                extensions: Code(failure)),
             _ => throw new InvalidOperationException($"No response is defined for {failure} on a {resource}."),
         };
+
+    private static Dictionary<string, object?> Code(Failure failure) =>
+        new() { [ErrorCodes.Member] = ErrorCodes.For(failure) };
 
     public static IResult NoContentOr(this Outcome outcome, Func<Failure, IResult> problem) =>
         outcome.Failure is { } failure ? problem(failure) : TypedResults.NoContent();

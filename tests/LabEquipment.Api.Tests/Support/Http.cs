@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using LabEquipment.Api.Endpoints;
 
 namespace LabEquipment.Api.Tests.Support;
 
@@ -46,7 +47,9 @@ internal static class Http
     {
         Assert.Equal(status, response.StatusCode);
         Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
-        return await response.ReadJson();
+        var problem = await response.ReadJson();
+        Assert.Contains(problem.GetProperty(ErrorCodes.Member).GetString(), ErrorCodes.All);
+        return problem;
     }
 
     /// <summary>Asserts a 400 validation problem that names the given field.</summary>

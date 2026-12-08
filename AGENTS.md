@@ -49,6 +49,15 @@ dotnet ef migrations add <Name> --project src/LabEquipment.Infrastructure --outp
 Decisions about the product are ADRs in `docs/adr/`, kept with the eng-skills `adr` skill. Read the index,
 `docs/adr/README.md`, before changing the layers, the data access or the API contract.
 
+## API contract
+
+The OpenAPI document is `contract/openapi.json`, written by the build of `LabEquipment.Api` and committed with the
+code that changes it. Use the `api-design` skill when endpoints, request or response types or error responses
+change, and for API reviews; its tailoring is `.eng-skills/api-design.md`. Every error body is
+`application/problem+json` with a `code` from `ErrorCodes`; a published code is never renamed or reused. A change
+that breaks clients needs a new major in `info.version`. CI runs the `contract` job (`drift`, `compat`, `errors`
+of `.eng-skills/api-design/api_contract.py`) and fails when a check fails or cannot run.
+
 ## FilierAI
 
 `filierai/` holds the project's FilierAI setup: roles, decisions, patterns, interview answers and the checks map.
