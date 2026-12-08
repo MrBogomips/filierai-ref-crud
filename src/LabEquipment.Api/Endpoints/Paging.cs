@@ -11,7 +11,7 @@ public sealed record InstrumentSearchQuery
 {
     /// <summary>
     /// Text contained in the name, the serial number, the manufacturer or the model, ignoring the case of ASCII
-    /// letters.
+    /// letters, with <c>%</c> and <c>_</c> matched literally.
     /// </summary>
     public string? Text { get; init; }
 

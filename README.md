@@ -50,9 +50,8 @@ The two searches are paged with `page` (from 1, default 1) and `pageSize` (1 to 
 `items`, `pageNumber`, `pageSize` and `totalCount`, the number of records matching the search.
 
 - `GET /instruments?text=&siteId=&status=`: `text` is contained in the name, the serial number, the manufacturer or
-  the model, ignoring the case
-  of ASCII letters, with `%` and `_` matched literally; `status` is `InService`, `OutOfService` or `Retired`.
-  Ordered by name.
+  the model, ignoring the case of ASCII letters, with `%` and `_` matched literally; `status` is `InService`,
+  `OutOfService` or `Retired`. Ordered by name.
 - `GET /maintenance?instrumentId=&dueFrom=&dueTo=&completed=`: the due window is inclusive; `completed=true` keeps
   the maintenance with a completion date, `completed=false` the open one. Ordered by due date.
 
