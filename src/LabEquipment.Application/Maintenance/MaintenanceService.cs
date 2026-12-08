@@ -2,7 +2,10 @@ using LabEquipment.Application.Common;
 
 namespace LabEquipment.Application.Maintenance;
 
-/// <summary>Use cases on maintenance. Changes return at most the new identifier; reads return responses.</summary>
+/// <summary>
+/// Creates, reads, updates, deletes and searches maintenance. A change returns its outcome, with the new identifier on
+/// create; a read returns null when the record does not exist.
+/// </summary>
 public sealed class MaintenanceService(IMaintenanceStore store)
 {
     public async Task<MaintenanceResponse?> GetAsync(Guid id, CancellationToken cancellationToken) =>

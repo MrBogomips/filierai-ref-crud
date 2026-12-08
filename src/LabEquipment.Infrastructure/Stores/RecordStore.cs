@@ -5,8 +5,9 @@ using Microsoft.EntityFrameworkCore;
 namespace LabEquipment.Infrastructure.Stores;
 
 /// <summary>
-/// Reads and writes one table directly through EF Core. Each change is one <c>SaveChanges</c>, so it commits or
-/// fails as a whole; constraint violations come back as failures.
+/// Reads and writes one table directly through EF Core. Each change is one statement, <c>SaveChanges</c> for inserts
+/// and updates and <c>ExecuteDelete</c> for deletes, so it commits or fails as a whole; constraint violations come
+/// back as failures.
 /// </summary>
 internal abstract class RecordStore<T>(LabDbContext context) where T : class
 {

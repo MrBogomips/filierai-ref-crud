@@ -40,9 +40,8 @@ internal static class ConstraintErrors
     }
 
     /// <summary>
-    /// Runs a delete: the only constraint a delete can break is a foreign key from a dependent row, so any
-    /// constraint violation becomes <see cref="Failure.InUse"/>. SQLite reports it at the end of the statement,
-    /// without the extended foreign key code.
+    /// Runs a delete: only a dependent row can block a delete, so any constraint violation becomes
+    /// <see cref="Failure.InUse"/>, whatever extended code SQLite reports with it.
     /// </summary>
     public static async Task<Outcome> TranslateDelete(Func<Task> delete)
     {

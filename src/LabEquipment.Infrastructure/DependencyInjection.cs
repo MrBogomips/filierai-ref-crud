@@ -10,7 +10,7 @@ namespace LabEquipment.Infrastructure;
 
 public static class DependencyInjection
 {
-    /// <summary>Registers the database context and the stores behind the application's ports.</summary>
+    /// <summary>Registers the database context and the stores behind the application's store interfaces.</summary>
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, string connectionString)
     {
         services.AddDbContext<LabDbContext>(options => options.UseSqlite(connectionString));

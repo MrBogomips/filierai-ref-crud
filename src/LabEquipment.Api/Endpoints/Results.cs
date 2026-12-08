@@ -5,6 +5,7 @@ namespace LabEquipment.Api.Endpoints;
 /// <summary>Maps the application's failures to problem details responses.</summary>
 internal static class FailureResults
 {
+    /// <param name="failure">The failure to report.</param>
     /// <param name="resource">The resource, as named in messages ("site").</param>
     /// <param name="reference">For a missing reference: the request field and the resource it names.</param>
     /// <param name="duplicate">For a duplicate: what must be unique.</param>

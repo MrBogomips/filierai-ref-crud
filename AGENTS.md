@@ -22,19 +22,20 @@ requests. The repository is public.
 ./check.sh
 ```
 
-It restores, verifies formatting, builds in Release and runs every test. CI runs exactly this script, so a change is ready for review
-only when `./check.sh` passes locally on a clean checkout.
+It restores, verifies formatting, builds in Release and runs every test. CI runs exactly this script, so a change
+is ready for review only when `./check.sh` passes locally on a clean checkout.
 
 ## Layers
 
 Three projects, references pointing inwards only; `ArchitectureTests` fails on a reference the wrong way.
 
-- `LabEquipment.Application`: the records, request and response contracts with their validation attributes,
-  the store interfaces and the services. No EF Core, no ASP.NET Core.
-- `LabEquipment.Infrastructure`: EF Core on SQLite, the stores, the migrations. A store writes with one
-  `SaveChanges` per change and translates constraint violations into a `Failure`; no database exception reaches
-  the services.
-- `LabEquipment.Api`: composition root and endpoints, which map a `Failure` to a problem details response.
+- `LabEquipment.Application`: no EF Core, no ASP.NET Core. Validation lives as attributes on the request
+  contracts and runs in the request pipeline, not in the services.
+- `LabEquipment.Infrastructure`: a store commits each change in one statement (`SaveChanges` for inserts and
+  updates, `ExecuteDelete` for deletes) and translates constraint violations into a `Failure`. Other database
+  errors propagate and surface as 500.
+- `LabEquipment.Api`: reaches the data only through the services, and maps a `Failure` to a problem details
+  response.
 
 Data access is direct: no repository or unit-of-work abstraction, no mediator, no domain model. A change to the
 model needs a migration, which `MigrationsTests` checks:
@@ -55,9 +56,10 @@ dotnet ef migrations add <Name> --project src/LabEquipment.Infrastructure --outp
 
 ## Plugins
 
-The project is configured with plugins pinned in its own marketplace, `.claude/marketplace`, and enabled in
-`.claude/settings.json`. Move a pin by changing its `sha` (and `ref`, for a release tag) in the marketplace file;
-`PluginPinsTests` fails on a pin that is not a full commit SHA or on a plugin enabled from elsewhere.
+The project is configured with plugins pinned in its own marketplace and enabled in `.claude/settings.json`. Move a
+pin by changing its `sha` (and `ref`, for a release tag) in `.claude/marketplace/.claude-plugin/marketplace.json`.
+`PluginPinsTests` fails unless every listed plugin is a GitHub source pinned to a full commit SHA and the enabled
+plugins are exactly the listed ones.
 
 ## Git and pull requests
 

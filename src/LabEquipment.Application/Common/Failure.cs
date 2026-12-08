@@ -1,9 +1,9 @@
 namespace LabEquipment.Application.Common;
 
-/// <summary>Why a change to the register was refused.</summary>
+/// <summary>Why a request on the register failed.</summary>
 public enum Failure
 {
-    /// <summary>The record to change does not exist.</summary>
+    /// <summary>The record does not exist.</summary>
     NotFound,
 
     /// <summary>A value that must be unique is already used by another record.</summary>

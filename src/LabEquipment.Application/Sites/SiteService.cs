@@ -2,7 +2,10 @@ using LabEquipment.Application.Common;
 
 namespace LabEquipment.Application.Sites;
 
-/// <summary>Use cases on sites. Changes return at most the new identifier; reads return responses.</summary>
+/// <summary>
+/// Creates, reads, updates, deletes and lists sites. A change returns its outcome, with the new identifier on
+/// create; a read returns null when the record does not exist.
+/// </summary>
 public sealed class SiteService(ISiteStore store)
 {
     public async Task<SiteResponse?> GetAsync(Guid id, CancellationToken cancellationToken) =>

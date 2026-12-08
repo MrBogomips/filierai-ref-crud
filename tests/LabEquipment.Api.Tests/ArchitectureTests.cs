@@ -37,10 +37,11 @@ public sealed class ArchitectureTests
     }
 
     [Fact]
-    public void Api_does_not_reach_the_database_provider_directly()
+    public void Api_reaches_the_data_only_through_the_services()
     {
         var forbidden = References(Api).Where(name =>
-            name.StartsWith("Microsoft.Data.Sqlite", StringComparison.Ordinal));
+            name.StartsWith("Microsoft.EntityFrameworkCore", StringComparison.Ordinal)
+            || name.StartsWith("Microsoft.Data", StringComparison.Ordinal));
 
         Assert.Empty(forbidden);
     }

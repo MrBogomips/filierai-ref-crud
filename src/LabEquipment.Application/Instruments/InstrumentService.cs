@@ -2,7 +2,10 @@ using LabEquipment.Application.Common;
 
 namespace LabEquipment.Application.Instruments;
 
-/// <summary>Use cases on instruments. Changes return at most the new identifier; reads return responses.</summary>
+/// <summary>
+/// Creates, reads, updates, deletes and searches instruments. A change returns its outcome, with the new identifier on
+/// create; a read returns null when the record does not exist.
+/// </summary>
 public sealed class InstrumentService(IInstrumentStore store)
 {
     public async Task<InstrumentResponse?> GetAsync(Guid id, CancellationToken cancellationToken) =>
