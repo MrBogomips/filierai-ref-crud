@@ -2,7 +2,7 @@
 pattern: contract-checks-ci
 rules: [API-C1, API-C2, API-S2, API-S3]
 reference: .github/workflows/ci.yml:29
-commit: 82db524
+commit: a62611b
 area: backend
 status: confirmed
 adr: []

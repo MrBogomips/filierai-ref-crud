@@ -2,7 +2,7 @@
 pattern: error-format
 rules: [API-S2, API-S3]
 reference: src/LabEquipment.Api/Endpoints/ErrorCode.cs:12
-commit: 82db524
+commit: a62611b
 variant: application/problem+json
 area: backend
 status: confirmed
