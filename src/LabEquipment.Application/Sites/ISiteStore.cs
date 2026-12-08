@@ -7,7 +7,7 @@ public interface ISiteStore
 {
     Task<Site?> FindAsync(Guid id, CancellationToken cancellationToken);
 
-    Task<IReadOnlyList<Site>> ListAsync(CancellationToken cancellationToken);
+    Task<Page<Site>> ListAsync(PageRequest page, CancellationToken cancellationToken);
 
     Task<Outcome> AddAsync(Site site, CancellationToken cancellationToken);
 

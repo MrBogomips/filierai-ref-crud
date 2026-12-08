@@ -11,8 +11,8 @@ public sealed class SiteService(ISiteStore store)
     public async Task<SiteResponse?> GetAsync(Guid id, CancellationToken cancellationToken) =>
         await store.FindAsync(id, cancellationToken) is { } site ? SiteResponse.From(site) : null;
 
-    public async Task<IReadOnlyList<SiteResponse>> ListAsync(CancellationToken cancellationToken) =>
-        (await store.ListAsync(cancellationToken)).Select(SiteResponse.From).ToList();
+    public async Task<Page<SiteResponse>> ListAsync(PageRequest page, CancellationToken cancellationToken) =>
+        (await store.ListAsync(page, cancellationToken)).Map(SiteResponse.From);
 
     public async Task<Outcome<Guid>> CreateAsync(SiteRequest request, CancellationToken cancellationToken)
     {

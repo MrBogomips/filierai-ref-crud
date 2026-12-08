@@ -11,16 +11,55 @@
           "Sites"
         ],
         "operationId": "ListSites",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number, from 1; default 1.",
+            "schema": {
+              "maximum": 21474836,
+              "minimum": 1,
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Items per page, 1 to 100; default 20.",
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/SiteResponse"
-                  }
+                  "$ref": "#/components/schemas/PageOfSiteResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
                 }
               }
             }
@@ -279,15 +318,15 @@
         "operationId": "SearchInstruments",
         "parameters": [
           {
-            "name": "Text",
+            "name": "text",
             "in": "query",
-            "description": "Text contained in the name or the serial number, ignoring the case of ASCII letters.",
+            "description": "Text contained in the name, the serial number, the manufacturer or the model, ignoring the case of ASCII letters, with % and _ matched literally.",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "SiteId",
+            "name": "siteId",
             "in": "query",
             "description": "Only the instruments located at this site.",
             "schema": {
@@ -296,7 +335,7 @@
             }
           },
           {
-            "name": "Status",
+            "name": "status",
             "in": "query",
             "description": "Only the instruments in this status.",
             "schema": {
@@ -304,7 +343,7 @@
             }
           },
           {
-            "name": "Page",
+            "name": "page",
             "in": "query",
             "description": "Page number, from 1; default 1.",
             "schema": {
@@ -319,7 +358,7 @@
             }
           },
           {
-            "name": "PageSize",
+            "name": "pageSize",
             "in": "query",
             "description": "Items per page, 1 to 100; default 20.",
             "schema": {
@@ -609,7 +648,7 @@
         "operationId": "SearchMaintenance",
         "parameters": [
           {
-            "name": "InstrumentId",
+            "name": "instrumentId",
             "in": "query",
             "description": "Only the maintenance of this instrument.",
             "schema": {
@@ -618,7 +657,7 @@
             }
           },
           {
-            "name": "DueFrom",
+            "name": "dueFrom",
             "in": "query",
             "description": "Earliest due date, inclusive.",
             "schema": {
@@ -627,7 +666,7 @@
             }
           },
           {
-            "name": "DueTo",
+            "name": "dueTo",
             "in": "query",
             "description": "Latest due date, inclusive.",
             "schema": {
@@ -636,7 +675,7 @@
             }
           },
           {
-            "name": "Completed",
+            "name": "completed",
             "in": "query",
             "description": "Only completed maintenance (with a completion date) when true, only open maintenance when false.",
             "schema": {
@@ -644,7 +683,7 @@
             }
           },
           {
-            "name": "Page",
+            "name": "page",
             "in": "query",
             "description": "Page number, from 1; default 1.",
             "schema": {
@@ -659,7 +698,7 @@
             }
           },
           {
-            "name": "PageSize",
+            "name": "pageSize",
             "in": "query",
             "description": "Items per page, 1 to 100; default 20.",
             "schema": {
@@ -984,12 +1023,14 @@
         "properties": {
           "name": {
             "maxLength": 100,
-            "minLength": 0,
+            "minLength": 1,
+            "pattern": "\\S",
             "type": "string"
           },
           "serialNumber": {
             "maxLength": 50,
-            "minLength": 0,
+            "minLength": 1,
+            "pattern": "\\S",
             "type": "string"
           },
           "manufacturer": {
@@ -1009,21 +1050,11 @@
             ]
           },
           "siteId": {
-            "type": [
-              "null",
-              "string"
-            ],
+            "type": "string",
             "format": "uuid"
           },
           "status": {
-            "oneOf": [
-              {
-                "type": "null"
-              },
-              {
-                "$ref": "#/components/schemas/InstrumentStatus"
-              }
-            ]
+            "$ref": "#/components/schemas/InstrumentStatus"
           },
           "commissionedOn": {
             "type": [
@@ -1101,22 +1132,17 @@
         "type": "object",
         "properties": {
           "instrumentId": {
-            "type": [
-              "null",
-              "string"
-            ],
+            "type": "string",
             "format": "uuid"
           },
           "description": {
             "maxLength": 200,
-            "minLength": 0,
+            "minLength": 1,
+            "pattern": "\\S",
             "type": "string"
           },
           "dueOn": {
-            "type": [
-              "null",
-              "string"
-            ],
+            "type": "string",
             "format": "date"
           },
           "completedOn": {
@@ -1261,6 +1287,48 @@
         },
         "description": "One page of a search result, with the number of records matching the search."
       },
+      "PageOfSiteResponse": {
+        "required": [
+          "items",
+          "pageNumber",
+          "pageSize",
+          "totalCount"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SiteResponse"
+            }
+          },
+          "pageNumber": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "pageSize": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "totalCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        },
+        "description": "One page of a search result, with the number of records matching the search."
+      },
       "ProblemDetails": {
         "type": "object",
         "properties": {
@@ -1319,7 +1387,8 @@
         "properties": {
           "name": {
             "maxLength": 100,
-            "minLength": 0,
+            "minLength": 1,
+            "pattern": "\\S",
             "type": "string"
           },
           "address": {

@@ -1,5 +1,6 @@
 using System.Net;
 using LabEquipment.Api.Tests.Support;
+using LabEquipment.Application.Common;
 using LabEquipment.Application.Sites;
 
 namespace LabEquipment.Api.Tests;
@@ -47,10 +48,46 @@ public sealed class SiteEndpointsTests(ApiFactory factory) : IClassFixture<ApiFa
         var b = await _client.CreateSite("zz-list-b-" + Guid.NewGuid().ToString("N"));
         var a = await _client.CreateSite("zz-list-a-" + Guid.NewGuid().ToString("N"));
 
-        using var response = await _client.Get("/sites");
+        using var response = await _client.Get("/sites?pageSize=100");
 
-        var sites = await response.Read<List<SiteResponse>>();
+        var sites = (await response.Read<Page<SiteResponse>>()).Items.ToList();
         Assert.True(sites.FindIndex(s => s.Id == a.Id) < sites.FindIndex(s => s.Id == b.Id));
+    }
+
+    [Fact]
+    public async Task List_is_paged_with_the_total_count()
+    {
+        await _client.CreateSite();
+        await _client.CreateSite();
+
+        using var first = await _client.Get("/sites?page=1&pageSize=1");
+        using var second = await _client.Get("/sites?page=2&pageSize=1");
+
+        var page1 = await first.Read<Page<SiteResponse>>();
+        var page2 = await second.Read<Page<SiteResponse>>();
+        Assert.Single(page1.Items);
+        Assert.Single(page2.Items);
+        Assert.NotEqual(page1.Items[0].Id, page2.Items[0].Id);
+        Assert.True(page1.TotalCount >= 2);
+        Assert.Equal(1, page1.PageSize);
+    }
+
+    [Fact]
+    public async Task List_rejects_a_page_size_above_the_maximum()
+    {
+        using var response = await _client.Get("/sites?pageSize=101");
+
+        await response.AssertProblem(HttpStatusCode.BadRequest);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("   ")]
+    public async Task Post_with_a_blank_name_returns_a_validation_problem(string name)
+    {
+        using var response = await _client.Post("/sites", new { name });
+
+        await response.AssertProblem(HttpStatusCode.BadRequest);
     }
 
     [Fact]

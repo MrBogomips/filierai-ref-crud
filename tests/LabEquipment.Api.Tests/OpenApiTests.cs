@@ -1,4 +1,5 @@
 using System.Net;
+using System.Text.Json;
 using LabEquipment.Api.Endpoints;
 using LabEquipment.Api.Tests.Support;
 
@@ -70,5 +71,51 @@ public sealed class OpenApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
 
         var problem = await response.AssertProblem(HttpStatusCode.BadRequest);
         Assert.Equal(ErrorCodes.ValidationFailed, problem.GetProperty(ErrorCodes.Member).GetString());
+    }
+
+    [Fact]
+    public async Task Query_parameters_are_named_in_camel_case()
+    {
+        using var client = factory.CreateClient();
+
+        using var response = await client.Get("/openapi/v1.json");
+
+        var document = await response.ReadJson();
+        var names = document.GetProperty("paths").EnumerateObject()
+            .SelectMany(path => path.Value.EnumerateObject())
+            .Where(operation => operation.Value.TryGetProperty("parameters", out _))
+            .SelectMany(operation => operation.Value.GetProperty("parameters").EnumerateArray())
+            .Where(parameter => parameter.GetProperty("in").GetString() == "query")
+            .Select(parameter => parameter.GetProperty("name").GetString()!)
+            .ToList();
+        Assert.Contains("pageSize", names);
+        Assert.Contains("siteId", names);
+        Assert.All(names, name => Assert.True(char.IsLower(name[0]), $"query parameter {name} is not camelCase"));
+    }
+
+    [Fact]
+    public async Task Required_request_fields_admit_neither_null_nor_blank_values_in_the_contract()
+    {
+        using var client = factory.CreateClient();
+
+        using var response = await client.Get("/openapi/v1.json");
+
+        var schemas = (await response.ReadJson()).GetProperty("components").GetProperty("schemas");
+        foreach (var name in new[] { "SiteRequest", "InstrumentRequest", "MaintenanceRequest" })
+        {
+            var schema = schemas.GetProperty(name);
+            foreach (var field in schema.GetProperty("required").EnumerateArray().Select(f => f.GetString()!))
+            {
+                var property = schema.GetProperty("properties").GetProperty(field);
+                var text = property.GetRawText();
+                Assert.False(text.Contains("\"null\"", StringComparison.Ordinal), $"{name}.{field} admits null: {text}");
+                if (property.TryGetProperty("type", out var type) && type.ValueKind == JsonValueKind.String
+                    && type.GetString() == "string" && !property.TryGetProperty("format", out _))
+                {
+                    Assert.True(property.GetProperty("minLength").GetInt32() >= 1, $"{name}.{field} admits an empty string");
+                    Assert.Equal(@"\S", property.GetProperty("pattern").GetString());
+                }
+            }
+        }
     }
 }

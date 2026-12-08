@@ -9,8 +9,8 @@ namespace LabEquipment.Infrastructure.Stores;
 
 internal sealed class SiteStore(LabDbContext context) : RecordStore<Site>(context), ISiteStore
 {
-    public async Task<IReadOnlyList<Site>> ListAsync(CancellationToken cancellationToken) =>
-        await Records.AsNoTracking().OrderBy(s => s.Name).ThenBy(s => s.Id).ToListAsync(cancellationToken);
+    public Task<Page<Site>> ListAsync(PageRequest page, CancellationToken cancellationToken) =>
+        PageAsync(Records.OrderBy(s => s.Name).ThenBy(s => s.Id), page, cancellationToken);
 }
 
 internal sealed class InstrumentStore(LabDbContext context) : RecordStore<Instrument>(context), IInstrumentStore

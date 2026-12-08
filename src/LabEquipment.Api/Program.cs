@@ -33,6 +33,8 @@ builder.Services.AddProblemDetails(options => options.CustomizeProblemDetails = 
 builder.Services.AddOpenApi(options =>
 {
     options.AddSchemaTransformer(ErrorCodes.AddToSchema);
+    options.AddSchemaTransformer(RequiredFields.AlignSchema);
+    options.AddDocumentTransformer(RequiredFields.AlignDocument);
     options.AddOperationTransformer((operation, _, _) =>
     {
         // Any operation can fail with an unhandled error, answered with the same body.
