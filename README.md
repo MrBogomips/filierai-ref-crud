@@ -42,12 +42,12 @@ GUIDs, dates are `YYYY-MM-DD`, and enumerations travel as names.
 - `POST` returns `201` with the created record and its `Location`; `GET` returns `200`; `PUT` and `DELETE` return
   `204`.
 - `PUT` replaces the whole record: an optional field left out becomes empty.
-- `GET /sites` returns every site, ordered by name.
+- `GET /sites` returns a page of sites, ordered by name.
 
 ### Searching
 
-The two searches are paged with `page` (from 1, default 1) and `pageSize` (1 to 100, default 20). They return
-`items`, `pageNumber`, `pageSize` and `totalCount`, the number of records matching the search.
+The site list and the two searches are paged with `page` (from 1, default 1) and `pageSize` (1 to 100, default 20).
+They return `items`, `pageNumber`, `pageSize` and `totalCount`, the number of records matching the search.
 
 - `GET /instruments?text=&siteId=&status=`: `text` is contained in the name, the serial number, the manufacturer or
   the model, ignoring the case of ASCII letters, with `%` and `_` matched literally; `status` is `InService`,
