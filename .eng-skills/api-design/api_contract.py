@@ -6,10 +6,11 @@ The tailoring file (`.eng-skills/api-design.md` by default) holds a fenced `api-
 
 Usage, from the project root:
     python3 api_contract.py [--root DIR] [--config FILE] config      # the tailoring values, as JSON
-    python3 api_contract.py [--root DIR] [--config FILE] drift       # contract file = what the code exposes
+    python3 api_contract.py [--root DIR] [--config FILE] [--restore] drift   # contract file = what the code exposes
     python3 api_contract.py [--root DIR] [--config FILE] [--base REF] compat   # no breaking change against base_ref
     python3 api_contract.py [--root DIR] [--config FILE] errors      # error responses in the one format
     python3 api_contract.py [--root DIR] [--config FILE] inventory   # operations, errors, version
+    python3 api_contract.py [--root DIR] --contract FILE inventory   # the same, with no tailoring yet
 
 Exit codes: 0 passed, 1 failed, 2 not run (the check could not reach a verdict: missing tool, ref,
 tailoring or a generator that did not finish). Each check ends with a YAML block of its findings.
@@ -222,15 +223,40 @@ def compat(root: Path, cfg: dict) -> int:
 
 # --- drift ----------------------------------------------------------------------------------------
 
-def drift(root: Path, cfg: dict) -> int:
+def _work_tree(root: Path) -> None:
+    """NotRun unless git is on the path and root is inside a work tree."""
+    if shutil.which("git") is None:
+        raise NotRun("git not found on PATH")
+    probe = subprocess.run(["git", "rev-parse", "--is-inside-work-tree"], cwd=root, capture_output=True, text=True)
+    if probe.returncode != 0 or probe.stdout.strip() != "true":
+        raise NotRun(f"{root} is not inside a git work tree")
+
+
+def drift(root: Path, cfg: dict, restore: bool = False) -> int:
+    """With restore, the contract file is put back as it was before the generate command ran."""
     check, rel = "contract-drift", cfg["contract_path"]
     if cfg["contract_source"] != "code":
         return not_run(check, "contract_source: file is not supported by this version of the check")
     command = cfg.get("generate")
     if not command:
         return not_run(check, "no generate command in the tailoring")
+    try:
+        _work_tree(root)
+    except NotRun as exc:
+        return not_run(check, str(exc))
     target = root / rel
     committed = target.read_bytes() if target.is_file() else None
+    try:
+        return _drift(root, check, rel, command, target, committed)
+    finally:
+        if restore:
+            if committed is None:
+                target.unlink(missing_ok=True)
+            else:
+                target.write_bytes(committed)
+
+
+def _drift(root: Path, check: str, rel: str, command: str, target: Path, committed: bytes | None) -> int:
     run = subprocess.run(command, shell=True, cwd=root, capture_output=True, text=True)
     if run.returncode != 0:
         tail = (run.stdout + run.stderr).strip().splitlines()[-5:]
@@ -311,7 +337,11 @@ def inventory(root: Path, cfg: dict) -> int:
     if not path.is_file():
         print(f"NOT RUN inventory: no contract at {rel}")
         return NOT_RUN
-    doc, text = load_contract(path)
+    try:
+        doc, text = load_contract(path)
+    except json.JSONDecodeError as exc:
+        print(f"NOT RUN inventory: {rel} is not JSON ({exc}); this version reads JSON contracts only")
+        return NOT_RUN
     print(f"contract: {rel} · OpenAPI {doc.get('openapi', '?')} · contract version: "
           f"{doc.get('info', {}).get('version', '?')}")
     print()
@@ -340,6 +370,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--root", default=".", help="project root")
     parser.add_argument("--config", default=DEFAULT_CONFIG, help="tailoring file, relative to the root")
     parser.add_argument("--base", help="ref to compare with, instead of the tailoring's base_ref")
+    parser.add_argument("--restore", action="store_true",
+                        help="drift: put the contract file back as it was (for reviews, which change nothing)")
+    parser.add_argument("--contract", help="contract file, relative to the root; lets inventory run with no tailoring")
     parser.add_argument("command", choices=["config", *COMMANDS])
     args = parser.parse_args(argv)
     root = Path(args.root).resolve()
@@ -352,7 +385,11 @@ def main(argv: list[str] | None = None) -> int:
         cfg_error = f"{args.config}: {exc}"
     else:
         cfg_error = None
+    if cfg_error and args.command == "inventory" and args.contract:
+        return inventory(root, {"contract_path": args.contract})
     if cfg_error:
+        if args.command == "inventory":
+            cfg_error += " (pass --contract FILE to list a contract with no tailoring)"
         if args.command == "config":
             print(cfg_error)
             return NOT_RUN
@@ -362,6 +399,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "config":
         print(json.dumps(cfg, indent=2))
         return PASSED
+    if args.command == "drift":
+        return drift(root, cfg, restore=args.restore)
     return COMMANDS[args.command](root, cfg)
 
 

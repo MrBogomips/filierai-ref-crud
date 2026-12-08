@@ -52,7 +52,7 @@ Decisions about the product are ADRs in `docs/adr/`, kept with the eng-skills `a
 ## API contract
 
 The OpenAPI document is `contract/openapi.json`, written by the build of `LabEquipment.Api` and committed with the
-code that changes it. Use the `api-design` skill when endpoints, request or response types or error responses
+code that changes it. Use the `api-design` skill when the API contract or its checks
 change, and for API reviews; its tailoring is `.eng-skills/api-design.md`. Every error body is
 `application/problem+json` with a `code` from `ErrorCodes`; a published code is never renamed or reused. A change
 that breaks clients needs a new major in `info.version`. CI runs the `contract` job (`drift`, `compat`, `errors`
