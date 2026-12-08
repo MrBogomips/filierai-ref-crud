@@ -9,14 +9,14 @@ namespace LabEquipment.Api.Endpoints;
 
 public sealed record InstrumentSearchQuery
 {
-    /// <summary>Text contained in the name or the serial number, ignoring case.</summary>
+    /// <summary>Text contained in the name or the serial number, ignoring the case of ASCII letters.</summary>
     public string? Text { get; init; }
 
     public Guid? SiteId { get; init; }
 
     public InstrumentStatus? Status { get; init; }
 
-    [Range(1, int.MaxValue)]
+    [Range(1, PageRequest.MaxPageNumber)]
     public int? Page { get; init; }
 
     [Range(1, PageRequest.MaxPageSize)]
@@ -39,7 +39,7 @@ public sealed record MaintenanceSearchQuery
 
     public bool? Completed { get; init; }
 
-    [Range(1, int.MaxValue)]
+    [Range(1, PageRequest.MaxPageNumber)]
     public int? Page { get; init; }
 
     [Range(1, PageRequest.MaxPageSize)]

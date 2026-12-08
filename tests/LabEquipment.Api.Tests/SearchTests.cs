@@ -103,11 +103,25 @@ public sealed class SearchTests(ApiFactory factory) : IClassFixture<ApiFactory>
     [InlineData("/instruments?pageSize=0", "pageSize")]
     [InlineData("/instruments?page=0", "page")]
     [InlineData("/maintenance?pageSize=101", "pageSize")]
+    [InlineData("/instruments?page=21474837", "page")]
     public async Task Paging_out_of_bounds_returns_a_validation_problem(string url, string field)
     {
         using var response = await _client.Get(url);
 
         await response.AssertValidationError(field);
+    }
+
+    [Fact]
+    public async Task A_page_past_the_end_is_empty_and_keeps_the_total()
+    {
+        var site = await _client.CreateSite();
+        await _client.CreateInstrument(site.Id);
+
+        using var response = await _client.Get($"/instruments?siteId={site.Id}&page=21474836&pageSize=100");
+
+        var page = await response.Read<Page<InstrumentResponse>>();
+        Assert.Empty(page.Items);
+        Assert.Equal(1, page.TotalCount);
     }
 
     [Fact]

@@ -12,5 +12,8 @@ public sealed record PageRequest(int PageNumber, int PageSize)
     public const int DefaultPageSize = 20;
     public const int MaxPageSize = 100;
 
+    /// <summary>The highest page number whose offset still fits in an <see cref="int"/> at the largest page size.</summary>
+    public const int MaxPageNumber = int.MaxValue / MaxPageSize;
+
     public int Skip => (PageNumber - 1) * PageSize;
 }

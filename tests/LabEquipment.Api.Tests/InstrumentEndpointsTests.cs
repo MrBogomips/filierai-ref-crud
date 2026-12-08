@@ -85,6 +85,24 @@ public sealed class InstrumentEndpointsTests(ApiFactory factory) : IClassFixture
         await response.AssertValidationError("name");
     }
 
+    [Theory]
+    [InlineData(42)]
+    [InlineData("Broken")]
+    public async Task Post_with_an_undefined_status_returns_400(object status)
+    {
+        var site = await _client.CreateSite();
+
+        using var response = await _client.Post("/instruments", new
+        {
+            name = "Balance",
+            serialNumber = Unique.Name("SN"),
+            siteId = site.Id,
+            status,
+        });
+
+        await response.AssertProblem(HttpStatusCode.BadRequest);
+    }
+
     [Fact]
     public async Task Post_with_an_unknown_site_returns_a_validation_problem_on_the_site()
     {

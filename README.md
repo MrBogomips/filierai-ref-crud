@@ -43,7 +43,7 @@ The OpenAPI document is served at `/openapi/v1.json`, and `GET /health` returns 
 Searches are paged with `page` (from 1) and `pageSize` (1 to 100, default 20) and return the items with the
 total count:
 
-- `GET /instruments?text=&siteId=&status=`: text contained in the name or serial number, ignoring case; status is
+- `GET /instruments?text=&siteId=&status=`: text contained in the name or serial number, ignoring the case of ASCII letters; status is
   `InService`, `OutOfService` or `Retired`. Ordered by name.
 - `GET /maintenance?instrumentId=&dueFrom=&dueTo=&completed=`: due window inclusive, dates as `YYYY-MM-DD`.
   Ordered by due date.

@@ -15,7 +15,8 @@ internal static class ConstraintErrors
 
     /// <summary>
     /// Runs an insert or an update: a unique violation becomes <see cref="Failure.Duplicate"/>, a foreign key
-    /// violation <see cref="Failure.MissingReference"/>; anything else propagates.
+    /// violation <see cref="Failure.MissingReference"/>, a row deleted before the update was saved
+    /// <see cref="Failure.NotFound"/>; anything else propagates.
     /// </summary>
     public static async Task<Outcome> TranslateWrite(Func<Task> write)
     {
@@ -31,6 +32,10 @@ internal static class ConstraintErrors
         catch (Exception exception) when (SqliteError(exception)?.SqliteExtendedErrorCode is ForeignKey)
         {
             return Outcome.Fail(Failure.MissingReference);
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return Outcome.Fail(Failure.NotFound);
         }
     }
 
