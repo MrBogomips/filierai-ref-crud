@@ -96,3 +96,11 @@
   actor: supervisor
   data:
     cause: chain
+- seq: 10
+  at: 2026-12-09T23:16:17Z
+  type: approval-requested
+  phase: specification
+  round: 1
+  actor: supervisor
+  data:
+    subject: phase
