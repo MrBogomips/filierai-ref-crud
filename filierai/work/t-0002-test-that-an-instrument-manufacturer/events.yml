@@ -512,3 +512,12 @@
   actor: supervisor
   data:
     subject: phase
+- seq: 50
+  at: 2026-12-09T23:37:35Z
+  type: approval
+  phase: human-review
+  round: 3
+  outcome: approved
+  actor: person:maintainer
+  data:
+    subject: phase
