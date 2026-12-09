@@ -219,3 +219,15 @@
   phase: merge
   round: 1
   actor: tool
+- seq: 24
+  at: 2026-12-09T23:12:39Z
+  type: gate-checked
+  phase: merge
+  round: 1
+  outcome: passed
+  actor: tool
+  data:
+    gate: merge-queue
+    attempt: 1
+    head: 85dcc3a050f4aed600affae2eb1905a3cd157915
+    base: 07cecc3be87acf6bddba0fa7edc1a0c99b3870a6
