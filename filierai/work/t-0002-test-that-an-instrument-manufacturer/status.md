@@ -3,21 +3,41 @@ id: t-0002
 title: Test that an instrument manufacturer over 100 characters is rejected
 source: github#10
 category: backend
-status: waiting
+status: queued
 threshold:
   floor: high
   rules:
     - fr-canonical
   proposed: high
   reason: The only file touched is a canonical file of the declared patterns (endpoint-test reference), so rule fr-canonical sets the floor at high.
-  confirmed: null
-  confirmed_by: null
-  confirmed_at: null
+  confirmed: high
+  confirmed_by: person:maintainer
+  confirmed_at: 2026-12-09T23:06:23Z
   reassessments: 0
-chain: []
+chain:
+  - analysis
+  - specification
+  - implementation
+  - review
+  - human-review
+  - merge
 phase: null
 round: 1
-steps: []
+steps:
+  - phase: analysis
+    state: pending
+  - phase: specification
+    state: pending
+  - phase: implementation
+    state: pending
+    round: 1
+  - phase: review
+    state: pending
+    round: 1
+  - phase: human-review
+    state: pending
+  - phase: merge
+    state: pending
 depends_on: []
 blocked_by: []
 declares:
@@ -39,4 +59,4 @@ suspended_for: []
 
 # t-0002 · Test that an instrument manufacturer over 100 characters is rejected
 
-Status: waiting.
+Status: queued.

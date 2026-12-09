@@ -34,3 +34,23 @@
     rules:
       - fr-canonical
     proposed: high
+- seq: 4
+  at: 2026-12-09T23:06:23Z
+  type: threshold-confirmed
+  outcome: approved
+  actor: person:maintainer
+  data:
+    threshold: high
+- seq: 5
+  at: 2026-12-09T23:06:23Z
+  type: chain-changed
+  actor: tool
+  reason: treatment of threshold high
+  data:
+    chain:
+      - analysis
+      - specification
+      - implementation
+      - review
+      - human-review
+      - merge
