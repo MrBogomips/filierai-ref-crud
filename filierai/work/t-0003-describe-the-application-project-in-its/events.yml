@@ -58,3 +58,19 @@
   actor: supervisor
   data:
     cause: chain
+- seq: 7
+  at: 2026-12-09T23:08:10Z
+  type: declared
+  phase: analysis
+  round: 1
+  actor: agent:analysis
+  data:
+    decisions:
+      - dh-0001
+      - dh-0002
+      - dh-0004
+    canonical: []
+    paths:
+      - src/LabEquipment.Application/LabEquipment.Application.csproj
+    size: 1
+    changes_line: false

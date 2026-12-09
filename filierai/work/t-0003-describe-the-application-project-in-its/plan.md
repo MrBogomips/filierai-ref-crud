@@ -8,25 +8,47 @@ declares:
   changes_line: false
 ---
 
-Add one MSBuild property to the existing `PropertyGroup` of
-`src/LabEquipment.Application/LabEquipment.Application.csproj`:
+## The change
+
+Add one MSBuild property to the existing, only `PropertyGroup` of
+`src/LabEquipment.Application/LabEquipment.Application.csproj`, as github#11 asks ("Nothing else changes"):
 
     <Description>Use cases and contracts of the lab equipment service.</Description>
 
-That is the whole change (github#11): one line in one file. No package reference, project reference, build setting
-or source file changes, and no test is added or changed, since the property is assembly and package metadata with
-no behaviour to test. `contract/openapi.json` must not change: the Application project's description does not feed
-the OpenAPI document.
+Placement: put it as the first element of the `PropertyGroup`, before the comment
+`<!-- Doc comments feed the OpenAPI document; ... -->`, so that the comment stays directly above the two properties
+it explains (`GenerateDocumentationFile`, `NoWarn`). Indent it like its siblings in this file (4 spaces), keep LF
+line endings and the final newline (`.editorconfig`). The text is copied verbatim from the issue, full stop
+included.
 
-Governing decisions, from the checks the path selects:
-- dh-0001: `./check.sh` must pass (c-build-test, `src/**`).
-- dh-0002: clean architecture review on production code (c-review-architecture, `src/**`).
-- dh-0004: supply chain checks `pinned-versions` and `declared-sources` (`**/*.csproj`); both must stay green,
-  as no version or source is added.
+No package reference, project reference, build setting or source file changes. No test is added or changed: the
+property is assembly and package metadata with no behaviour, and nothing in `tests/` reads it (the only
+`Description` matches in the code are the domain field of maintenance records, unrelated).
 
-No pattern governs the file: the patterns cover endpoints, endpoint tests, validation, persistence errors, the
-error format and the contract, and none of their references or scopes is the Application project file.
+## What it follows
 
-Out of scope: descriptions for the other projects (`LabEquipment.Api`, `LabEquipment.Infrastructure`, the test
-projects), any other package metadata (`Authors`, `PackageId`, versioning), and moving properties into
-`Directory.Build.props`.
+- The project files keep per-project settings in the project file and shared settings in `Directory.Build.props`
+  (`AGENTS.md`, Toolchain). A description is per project, so it belongs in the project file, as the issue says.
+- No pattern in `filierai/patterns/` governs the file. The only pattern that references a project file is
+  `contract-from-code` (`src/LabEquipment.Api/LabEquipment.Api.csproj:8`), and its scope is the Api project's
+  OpenAPI generation, not the Application project.
+
+## What it must not break
+
+- dh-0001 (c-build-test, `src/**`): `./check.sh` passes. The build runs with warnings as errors; a `Description`
+  property raises no warning.
+- dh-0002 (c-review-architecture, `src/**`): no reference is added, so the layer direction the architecture tests
+  guard is unchanged; the review should find nothing to report.
+- dh-0004 (c-supply-pinned-versions and c-supply-declared-sources, `**/*.csproj`): both stay green.
+  `.sec-skills/scripts/supply_chain.py` inspects only `PackageReference`/`GlobalPackageReference` items and
+  sources, and none is added.
+- `contract/openapi.json` must show no diff after the build. The Api build regenerates it, but its `info` block is
+  `title: "LabEquipment.Api | v1"` and `version`, taken from the Api project; the Application project's
+  `Description` does not feed it. The contract checks (dh-0011) are not selected: their paths cover only
+  `src/LabEquipment.Application/**/*Contracts.cs`, not the project file. No structural category is touched.
+
+## Out of scope
+
+Descriptions for the other projects (`LabEquipment.Api`, `LabEquipment.Infrastructure`, the test project), any
+other package metadata (`Authors`, `PackageId`, versioning), moving properties into `Directory.Build.props`, and
+reindenting the file to the 2-space width `.editorconfig` sets for `*.csproj`.
