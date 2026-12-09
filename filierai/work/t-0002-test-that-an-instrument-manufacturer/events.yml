@@ -104,3 +104,12 @@
   actor: supervisor
   data:
     subject: phase
+- seq: 11
+  at: 2026-12-09T23:16:41Z
+  type: approval
+  phase: specification
+  round: 1
+  outcome: approved
+  actor: person:maintainer
+  data:
+    subject: phase
