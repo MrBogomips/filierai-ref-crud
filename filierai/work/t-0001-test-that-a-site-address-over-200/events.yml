@@ -54,3 +54,10 @@
   actor: supervisor
   data:
     cause: chain
+- seq: 7
+  at: 2026-12-09T23:01:58Z
+  type: phase-ended
+  phase: specification
+  round: 1
+  outcome: passed
+  actor: supervisor
