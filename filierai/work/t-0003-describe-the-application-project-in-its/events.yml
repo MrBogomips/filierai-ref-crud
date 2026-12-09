@@ -213,3 +213,9 @@
   actor: person:maintainer
   data:
     subject: pull-request
+- seq: 23
+  at: 2026-12-09T23:12:25Z
+  type: merge-queued
+  phase: merge
+  round: 1
+  actor: tool
