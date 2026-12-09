@@ -238,3 +238,21 @@
   actor: supervisor
   data:
     subject: phase
+- seq: 24
+  at: 2026-12-09T23:23:43Z
+  type: approval
+  phase: human-review
+  round: 1
+  outcome: rejected
+  actor: person:maintainer
+  reason: The new test must build its own host with WebApplicationFactory<Program> instead of using ApiFactory.
+  data:
+    subject: phase
+- seq: 25
+  at: 2026-12-09T23:23:43Z
+  type: phase-ended
+  phase: human-review
+  round: 1
+  outcome: failed
+  actor: tool
+  reason: "the approval was rejected: The new test must build its own host with WebApplicationFactory<Program> instead of using ApiFactory."
