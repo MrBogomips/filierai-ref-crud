@@ -21,3 +21,13 @@
       - src/LabEquipment.Application/LabEquipment.Application.csproj
     size: 1
     changes_line: false
+- seq: 3
+  at: 2026-12-09T22:59:31Z
+  type: threshold-proposed
+  actor: agent:intake
+  reason: The change edits a .csproj file, which the fr-dependencies floor rule sets at medium; nothing else carries more risk.
+  data:
+    floor: medium
+    rules:
+      - fr-dependencies
+    proposed: medium

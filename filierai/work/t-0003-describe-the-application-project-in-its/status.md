@@ -3,12 +3,13 @@ id: t-0003
 title: Describe the application project in its project file
 source: github#11
 category: backend
-status: queued
+status: waiting
 threshold:
-  floor: null
-  rules: []
-  proposed: null
-  reason: null
+  floor: medium
+  rules:
+    - fr-dependencies
+  proposed: medium
+  reason: The change edits a .csproj file, which the fr-dependencies floor rule sets at medium; nothing else carries more risk.
   confirmed: null
   confirmed_by: null
   confirmed_at: null
@@ -35,4 +36,4 @@ suspended_for: []
 
 # t-0003 · Describe the application project in its project file
 
-Status: queued.
+Status: waiting.
