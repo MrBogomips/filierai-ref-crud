@@ -19,3 +19,30 @@
       - tests/LabEquipment.Api.Tests/SiteEndpointsTests.cs
     size: 12
     changes_line: false
+- seq: 3
+  at: 2026-12-09T23:01:16Z
+  type: threshold-proposed
+  actor: agent:intake
+  reason: One test of about 12 lines in a single test file that is no pattern's reference or verification; no structural decision, no src, contract, migration or dependency change, so no floor rule applies.
+  data:
+    floor: low
+    rules: []
+    proposed: low
+- seq: 4
+  at: 2026-12-09T23:01:16Z
+  type: threshold-confirmed
+  outcome: approved
+  actor: tool
+  data:
+    threshold: low
+- seq: 5
+  at: 2026-12-09T23:01:16Z
+  type: chain-changed
+  actor: tool
+  reason: treatment of threshold low
+  data:
+    chain:
+      - specification
+      - implementation
+      - review
+      - merge

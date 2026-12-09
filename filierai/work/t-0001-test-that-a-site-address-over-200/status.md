@@ -5,18 +5,32 @@ source: github#9
 category: backend
 status: queued
 threshold:
-  floor: null
+  floor: low
   rules: []
-  proposed: null
-  reason: null
-  confirmed: null
-  confirmed_by: null
-  confirmed_at: null
+  proposed: low
+  reason: One test of about 12 lines in a single test file that is no pattern's reference or verification; no structural decision, no src, contract, migration or dependency change, so no floor rule applies.
+  confirmed: low
+  confirmed_by: tool
+  confirmed_at: 2026-12-09T23:01:16Z
   reassessments: 0
-chain: []
+chain:
+  - specification
+  - implementation
+  - review
+  - merge
 phase: null
 round: 1
-steps: []
+steps:
+  - phase: specification
+    state: pending
+  - phase: implementation
+    state: pending
+    round: 1
+  - phase: review
+    state: pending
+    round: 1
+  - phase: merge
+    state: pending
 depends_on: []
 blocked_by: []
 declares:
