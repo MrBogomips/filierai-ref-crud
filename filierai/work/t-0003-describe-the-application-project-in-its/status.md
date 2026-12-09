@@ -3,7 +3,7 @@ id: t-0003
 title: Describe the application project in its project file
 source: github#11
 category: backend
-status: active
+status: queued
 threshold:
   floor: medium
   rules:
@@ -20,11 +20,11 @@ chain:
   - implementation
   - review
   - merge
-phase: analysis
+phase: null
 round: 1
 steps:
   - phase: analysis
-    state: active
+    state: passed
   - phase: specification
     state: pending
   - phase: implementation
@@ -53,4 +53,4 @@ suspended_for: []
 
 # t-0003 · Describe the application project in its project file
 
-Status: active, in analysis, round 1.
+Status: queued.
