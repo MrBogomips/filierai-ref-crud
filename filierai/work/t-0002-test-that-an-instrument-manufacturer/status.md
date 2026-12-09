@@ -52,7 +52,7 @@ declares:
     - patterns/persistence-errors
   paths:
     - tests/LabEquipment.Api.Tests/InstrumentEndpointsTests.cs
-  size: 10
+  size: 18
 branch: task/t-0002-test-that-an-instrument-manufacturer
 suspended_for: []
 ---
