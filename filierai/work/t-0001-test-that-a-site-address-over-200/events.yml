@@ -1,0 +1,9 @@
+- seq: 1
+  at: 2026-12-09T22:58:21Z
+  type: task-entered
+  actor: person:maintainer
+  data:
+    title: Test that a site address over 200 characters is rejected
+    source: github#9
+    category: backend
+    depends_on: []
