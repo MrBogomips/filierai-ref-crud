@@ -148,3 +148,11 @@
   actor: supervisor
   data:
     cause: chain
+- seq: 17
+  at: 2026-12-09T23:05:54Z
+  type: approval-requested
+  phase: merge
+  round: 1
+  actor: tool
+  data:
+    subject: pull-request
