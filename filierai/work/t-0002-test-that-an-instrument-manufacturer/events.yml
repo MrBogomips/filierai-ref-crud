@@ -536,3 +536,11 @@
   actor: supervisor
   data:
     cause: chain
+- seq: 53
+  at: 2026-12-09T23:38:00Z
+  type: approval-requested
+  phase: merge
+  round: 3
+  actor: tool
+  data:
+    subject: pull-request
