@@ -1,0 +1,29 @@
+---
+id: t-0002
+title: Test that an instrument manufacturer over 100 characters is rejected
+source: github#10
+category: backend
+status: queued
+threshold:
+  floor: null
+  rules: []
+  proposed: null
+  reason: null
+  confirmed: null
+  confirmed_by: null
+  confirmed_at: null
+  reassessments: 0
+chain: []
+phase: null
+round: 1
+steps: []
+depends_on: []
+blocked_by: []
+declares: null
+branch: task/t-0002-test-that-an-instrument-manufacturer
+suspended_for: []
+---
+
+# t-0002 · Test that an instrument manufacturer over 100 characters is rejected
+
+Status: queued.
