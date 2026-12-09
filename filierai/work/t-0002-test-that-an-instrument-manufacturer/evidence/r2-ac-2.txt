@@ -1,0 +1,11 @@
+$ dotnet test --solution FilieraiRefCrud.slnx -- --filter-method "*Post_with_a_manufacturer_too_long_returns_a_validation_problem" --output detailed
+Running tests from /Users/mr/git/MrBogomips/filierai-ref-crud/.filierai/tasks/t-0002-test-that-an-instrument-manufacturer/tests/LabEquipment.Api.Tests/bin/Debug/net10.0/LabEquipment.Api.Tests.dll (net10.0|arm64)
+/Users/mr/git/MrBogomips/filierai-ref-crud/.filierai/tasks/t-0002-test-that-an-instrument-manufacturer/tests/LabEquipment.Api.Tests/bin/Debug/net10.0/LabEquipment.Api.Tests.dll (net10.0|arm64) passed (1s 527ms)
+
+Test run summary: Passed!
+  total: 1
+  failed: 0
+  succeeded: 1
+  skipped: 0
+  duration: 1s 679ms
+exit: 0
