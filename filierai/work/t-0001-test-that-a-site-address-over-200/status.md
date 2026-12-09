@@ -19,7 +19,14 @@ round: 1
 steps: []
 depends_on: []
 blocked_by: []
-declares: null
+declares:
+  changes_line: false
+  decisions:
+    - dh-0001
+  canonical: []
+  paths:
+    - tests/LabEquipment.Api.Tests/SiteEndpointsTests.cs
+  size: 12
 branch: task/t-0001-test-that-a-site-address-over-200
 suspended_for: []
 ---

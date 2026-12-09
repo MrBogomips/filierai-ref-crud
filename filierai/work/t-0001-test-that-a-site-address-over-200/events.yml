@@ -7,3 +7,15 @@
     source: github#9
     category: backend
     depends_on: []
+- seq: 2
+  at: 2026-12-09T23:01:13Z
+  type: declared
+  actor: agent:intake
+  data:
+    decisions:
+      - dh-0001
+    canonical: []
+    paths:
+      - tests/LabEquipment.Api.Tests/SiteEndpointsTests.cs
+    size: 12
+    changes_line: false
