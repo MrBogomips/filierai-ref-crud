@@ -36,7 +36,8 @@ FilierAI setup of V1, the equipment register: a layered CRUD backend with a REST
 
 | Artifact | Realizes |
 |---|---|
-| filierai/roles.md | dh-0008 |
+| filierai/roles.md, .github/CODEOWNERS | dh-0008 |
+| filierai/line.md | dh-0012 |
 | filierai/checks.md | dh-0001, dh-0002, dh-0003, dh-0004, dh-0005, dh-0006, dh-0011 |
 | docs/adr/0001-layers-and-direct-data-access.md | interviews/2026-12-08-start/code.application-layer, interviews/2026-12-08-start/domain.invariants |
 | .eng-skills/adr.md | interviews/2026-12-08-start/code.application-layer |
