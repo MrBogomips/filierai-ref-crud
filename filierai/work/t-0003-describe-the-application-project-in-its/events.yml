@@ -188,3 +188,11 @@
   round: 1
   outcome: passed
   actor: tool
+- seq: 20
+  at: 2026-12-09T23:11:40Z
+  type: phase-started
+  phase: merge
+  round: 1
+  actor: supervisor
+  data:
+    cause: chain
