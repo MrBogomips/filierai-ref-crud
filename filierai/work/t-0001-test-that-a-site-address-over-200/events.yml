@@ -46,3 +46,11 @@
       - implementation
       - review
       - merge
+- seq: 6
+  at: 2026-12-09T23:01:21Z
+  type: phase-started
+  phase: specification
+  round: 1
+  actor: supervisor
+  data:
+    cause: chain
