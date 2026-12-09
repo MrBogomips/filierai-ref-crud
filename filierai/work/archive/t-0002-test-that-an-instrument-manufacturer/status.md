@@ -3,7 +3,7 @@ id: t-0002
 title: Test that an instrument manufacturer over 100 characters is rejected
 source: github#10
 category: backend
-status: active
+status: closed
 threshold:
   floor: high
   rules:
@@ -21,7 +21,7 @@ chain:
   - review
   - human-review
   - merge
-phase: merge
+phase: null
 round: 3
 steps:
   - phase: analysis
@@ -37,7 +37,7 @@ steps:
   - phase: human-review
     state: passed
   - phase: merge
-    state: active
+    state: passed
 depends_on: []
 blocked_by: []
 declares:
@@ -59,4 +59,4 @@ suspended_for: []
 
 # t-0002 · Test that an instrument manufacturer over 100 characters is rejected
 
-Status: active, in merge, round 3.
+Status: closed.
