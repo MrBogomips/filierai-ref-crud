@@ -204,3 +204,12 @@
   actor: tool
   data:
     subject: pull-request
+- seq: 22
+  at: 2026-12-09T23:12:14Z
+  type: approval
+  phase: merge
+  round: 1
+  outcome: approved
+  actor: person:maintainer
+  data:
+    subject: pull-request
