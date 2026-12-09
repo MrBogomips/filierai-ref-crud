@@ -98,3 +98,11 @@
   round: 1
   outcome: passed
   actor: supervisor
+- seq: 12
+  at: 2026-12-09T23:04:00Z
+  type: phase-started
+  phase: review
+  round: 1
+  actor: supervisor
+  data:
+    cause: chain

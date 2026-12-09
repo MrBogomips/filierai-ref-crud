@@ -3,7 +3,7 @@ id: t-0001
 title: Test that a site address over 200 characters is rejected
 source: github#9
 category: backend
-status: queued
+status: active
 threshold:
   floor: low
   rules: []
@@ -18,7 +18,7 @@ chain:
   - implementation
   - review
   - merge
-phase: null
+phase: review
 round: 1
 steps:
   - phase: specification
@@ -27,7 +27,7 @@ steps:
     state: passed
     round: 1
   - phase: review
-    state: pending
+    state: active
     round: 1
   - phase: merge
     state: pending
@@ -47,4 +47,4 @@ suspended_for: []
 
 # t-0001 · Test that a site address over 200 characters is rejected
 
-Status: queued.
+Status: active, in review, round 1.
