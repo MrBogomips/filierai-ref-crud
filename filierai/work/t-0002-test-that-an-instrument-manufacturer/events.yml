@@ -113,3 +113,10 @@
   actor: person:maintainer
   data:
     subject: phase
+- seq: 12
+  at: 2026-12-09T23:17:05Z
+  type: phase-ended
+  phase: specification
+  round: 1
+  outcome: passed
+  actor: supervisor
