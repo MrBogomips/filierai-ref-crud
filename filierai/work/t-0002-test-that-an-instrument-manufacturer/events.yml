@@ -504,3 +504,11 @@
   actor: supervisor
   data:
     cause: chain
+- seq: 49
+  at: 2026-12-09T23:36:57Z
+  type: approval-requested
+  phase: human-review
+  round: 3
+  actor: supervisor
+  data:
+    subject: phase
