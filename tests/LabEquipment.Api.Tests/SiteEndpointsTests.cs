@@ -99,6 +99,16 @@ public sealed class SiteEndpointsTests(ApiFactory factory) : IClassFixture<ApiFa
     }
 
     [Fact]
+    public async Task Post_with_an_address_over_200_characters_returns_a_validation_problem()
+    {
+        var name = Unique.Name("site");
+
+        using var response = await _client.Post("/sites", new { name, address = new string('a', 201) });
+
+        await response.AssertValidationError("address");
+    }
+
+    [Fact]
     public async Task Post_with_a_duplicate_name_returns_409()
     {
         var existing = await _client.CreateSite();
