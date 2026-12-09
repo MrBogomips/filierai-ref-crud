@@ -367,3 +367,11 @@
   actor: supervisor
   data:
     cause: chain
+- seq: 36
+  at: 2026-12-09T23:32:22Z
+  type: approval-requested
+  phase: human-review
+  round: 2
+  actor: supervisor
+  data:
+    subject: phase
