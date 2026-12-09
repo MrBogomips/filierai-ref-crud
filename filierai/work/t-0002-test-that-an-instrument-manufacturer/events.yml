@@ -7,3 +7,20 @@
     source: github#10
     category: backend
     depends_on: []
+- seq: 2
+  at: 2026-12-09T23:00:24Z
+  type: declared
+  actor: agent:intake
+  data:
+    decisions:
+      - dh-0001
+    canonical:
+      - patterns/endpoint-test
+      - patterns/validation
+      - patterns/error-format
+      - patterns/endpoint
+      - patterns/persistence-errors
+    paths:
+      - tests/LabEquipment.Api.Tests/InstrumentEndpointsTests.cs
+    size: 10
+    changes_line: false

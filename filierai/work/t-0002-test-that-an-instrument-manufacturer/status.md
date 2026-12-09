@@ -19,7 +19,19 @@ round: 1
 steps: []
 depends_on: []
 blocked_by: []
-declares: null
+declares:
+  changes_line: false
+  decisions:
+    - dh-0001
+  canonical:
+    - patterns/endpoint-test
+    - patterns/validation
+    - patterns/error-format
+    - patterns/endpoint
+    - patterns/persistence-errors
+  paths:
+    - tests/LabEquipment.Api.Tests/InstrumentEndpointsTests.cs
+  size: 10
 branch: task/t-0002-test-that-an-instrument-manufacturer
 suspended_for: []
 ---
