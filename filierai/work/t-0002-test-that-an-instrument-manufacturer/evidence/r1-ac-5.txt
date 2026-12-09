@@ -1,0 +1,52 @@
+$ git diff origin/main...HEAD -- tests/LabEquipment.Api.Tests/InstrumentEndpointsTests.cs && tail -n 25 tests/LabEquipment.Api.Tests/InstrumentEndpointsTests.cs
+diff --git a/tests/LabEquipment.Api.Tests/InstrumentEndpointsTests.cs b/tests/LabEquipment.Api.Tests/InstrumentEndpointsTests.cs
+index 4fca96e..3c447f6 100644
+--- a/tests/LabEquipment.Api.Tests/InstrumentEndpointsTests.cs
++++ b/tests/LabEquipment.Api.Tests/InstrumentEndpointsTests.cs
+@@ -204,4 +204,21 @@ public sealed class InstrumentEndpointsTests(ApiFactory factory) : IClassFixture
+ 
+         await response.AssertProblem(HttpStatusCode.NotFound);
+     }
++
++    [Fact]
++    public async Task Post_with_a_manufacturer_too_long_returns_a_validation_problem()
++    {
++        var site = await _client.CreateSite();
++
++        using var response = await _client.Post("/instruments", new
++        {
++            name = Unique.Name("instrument"),
++            serialNumber = Unique.Name("SN"),
++            manufacturer = new string('x', 101),
++            siteId = site.Id,
++            status = "InService",
++        });
++
++        await response.AssertValidationError("manufacturer");
++    }
+ }
+    [Fact]
+    public async Task Delete_of_an_unknown_instrument_returns_404()
+    {
+        using var response = await _client.Delete($"/instruments/{Guid.NewGuid()}");
+
+        await response.AssertProblem(HttpStatusCode.NotFound);
+    }
+
+    [Fact]
+    public async Task Post_with_a_manufacturer_too_long_returns_a_validation_problem()
+    {
+        var site = await _client.CreateSite();
+
+        using var response = await _client.Post("/instruments", new
+        {
+            name = Unique.Name("instrument"),
+            serialNumber = Unique.Name("SN"),
+            manufacturer = new string('x', 101),
+            siteId = site.Id,
+            status = "InService",
+        });
+
+        await response.AssertValidationError("manufacturer");
+    }
+}
