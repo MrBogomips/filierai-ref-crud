@@ -3,7 +3,7 @@ id: t-0003
 title: Describe the application project in its project file
 source: github#11
 category: backend
-status: active
+status: closed
 threshold:
   floor: medium
   rules:
@@ -20,7 +20,7 @@ chain:
   - implementation
   - review
   - merge
-phase: merge
+phase: null
 round: 1
 steps:
   - phase: analysis
@@ -34,7 +34,7 @@ steps:
     state: passed
     round: 1
   - phase: merge
-    state: active
+    state: passed
 depends_on: []
 blocked_by: []
 declares:
@@ -53,4 +53,4 @@ suspended_for: []
 
 # t-0003 · Describe the application project in its project file
 
-Status: active, in merge, round 1.
+Status: closed.
