@@ -3,7 +3,7 @@ id: t-0003
 title: Describe the application project in its project file
 source: github#11
 category: backend
-status: active
+status: waiting
 threshold:
   floor: medium
   rules:
@@ -53,4 +53,4 @@ suspended_for: []
 
 # t-0003 · Describe the application project in its project file
 
-Status: active, in merge, round 1.
+Status: waiting, in merge, round 1.
