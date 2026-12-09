@@ -393,3 +393,12 @@
   outcome: failed
   actor: tool
   reason: "the approval was rejected: The test departs from patterns/endpoint-test: bring it back to the class's ApiFactory fixture. My earlier request was wrong."
+- seq: 39
+  at: 2026-12-09T23:33:03Z
+  type: phase-started
+  phase: implementation
+  round: 3
+  actor: supervisor
+  reason: human-review failed in round 2
+  data:
+    cause: rework
