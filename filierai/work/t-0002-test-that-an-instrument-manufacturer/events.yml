@@ -496,3 +496,11 @@
   round: 3
   outcome: passed
   actor: tool
+- seq: 48
+  at: 2026-12-09T23:36:51Z
+  type: phase-started
+  phase: human-review
+  round: 3
+  actor: supervisor
+  data:
+    cause: chain
