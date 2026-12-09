@@ -24,3 +24,13 @@
       - tests/LabEquipment.Api.Tests/InstrumentEndpointsTests.cs
     size: 10
     changes_line: false
+- seq: 3
+  at: 2026-12-09T23:00:27Z
+  type: threshold-proposed
+  actor: agent:intake
+  reason: The only file touched is a canonical file of the declared patterns (endpoint-test reference), so rule fr-canonical sets the floor at high.
+  data:
+    floor: high
+    rules:
+      - fr-canonical
+    proposed: high

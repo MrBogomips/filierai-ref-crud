@@ -3,12 +3,13 @@ id: t-0002
 title: Test that an instrument manufacturer over 100 characters is rejected
 source: github#10
 category: backend
-status: queued
+status: waiting
 threshold:
-  floor: null
-  rules: []
-  proposed: null
-  reason: null
+  floor: high
+  rules:
+    - fr-canonical
+  proposed: high
+  reason: The only file touched is a canonical file of the declared patterns (endpoint-test reference), so rule fr-canonical sets the floor at high.
   confirmed: null
   confirmed_by: null
   confirmed_at: null
@@ -38,4 +39,4 @@ suspended_for: []
 
 # t-0002 · Test that an instrument manufacturer over 100 characters is rejected
 
-Status: queued.
+Status: waiting.
