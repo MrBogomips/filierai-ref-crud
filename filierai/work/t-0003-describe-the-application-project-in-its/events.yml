@@ -7,3 +7,17 @@
     source: github#11
     category: backend
     depends_on: []
+- seq: 2
+  at: 2026-12-09T22:59:26Z
+  type: declared
+  actor: agent:intake
+  data:
+    decisions:
+      - dh-0001
+      - dh-0002
+      - dh-0004
+    canonical: []
+    paths:
+      - src/LabEquipment.Application/LabEquipment.Application.csproj
+    size: 1
+    changes_line: false

@@ -19,7 +19,16 @@ round: 1
 steps: []
 depends_on: []
 blocked_by: []
-declares: null
+declares:
+  changes_line: false
+  decisions:
+    - dh-0001
+    - dh-0002
+    - dh-0004
+  canonical: []
+  paths:
+    - src/LabEquipment.Application/LabEquipment.Application.csproj
+  size: 1
 branch: task/t-0003-describe-the-application-project-in-its
 suspended_for: []
 ---
