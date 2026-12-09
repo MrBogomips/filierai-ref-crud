@@ -165,3 +165,24 @@
   actor: supervisor
   data:
     cause: chain
+- seq: 18
+  at: 2026-12-09T23:21:15Z
+  type: review-verdict
+  phase: review
+  round: 1
+  outcome: passed
+  actor: tool
+  data:
+    reviewer: checks
+    findings: 0
+- seq: 19
+  at: 2026-12-09T23:21:15Z
+  type: review-verdict
+  phase: review
+  round: 1
+  outcome: passed
+  actor: tool
+  reason: the checks map selects no domain reviewer for the diff
+  data:
+    reviewer: domain
+    findings: 0
