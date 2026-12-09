@@ -204,4 +204,21 @@ public sealed class InstrumentEndpointsTests(ApiFactory factory) : IClassFixture
 
         await response.AssertProblem(HttpStatusCode.NotFound);
     }
+
+    [Fact]
+    public async Task Post_with_a_manufacturer_too_long_returns_a_validation_problem()
+    {
+        var site = await _client.CreateSite();
+
+        using var response = await _client.Post("/instruments", new
+        {
+            name = Unique.Name("instrument"),
+            serialNumber = Unique.Name("SN"),
+            manufacturer = new string('x', 101),
+            siteId = site.Id,
+            status = "InService",
+        });
+
+        await response.AssertValidationError("manufacturer");
+    }
 }
