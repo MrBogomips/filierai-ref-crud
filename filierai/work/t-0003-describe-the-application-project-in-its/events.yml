@@ -1,0 +1,9 @@
+- seq: 1
+  at: 2026-12-09T22:58:26Z
+  type: task-entered
+  actor: person:maintainer
+  data:
+    title: Describe the application project in its project file
+    source: github#11
+    category: backend
+    depends_on: []
