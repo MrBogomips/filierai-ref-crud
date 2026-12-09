@@ -151,3 +151,23 @@
   data:
     reviewer: checks
     findings: 0
+- seq: 17
+  at: 2026-12-09T23:11:34Z
+  type: review-verdict
+  phase: review
+  round: 1
+  outcome: passed
+  actor: agent:reviewer
+  data:
+    reviewer: independent
+    findings: 0
+    criteria:
+      - id: ac-1
+        verdict: satisfied
+        evidence: evidence/r1-ac-1.txt
+      - id: ac-2
+        verdict: satisfied
+        evidence: evidence/r1-ac-2.txt
+      - id: ac-3
+        verdict: satisfied
+        evidence: evidence/r1-ac-3.txt

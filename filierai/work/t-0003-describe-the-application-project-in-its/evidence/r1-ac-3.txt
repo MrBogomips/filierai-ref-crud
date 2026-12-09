@@ -1,0 +1,14 @@
+$ git diff origin/main...HEAD -- src/LabEquipment.Application/LabEquipment.Application.csproj
+diff --git a/src/LabEquipment.Application/LabEquipment.Application.csproj b/src/LabEquipment.Application/LabEquipment.Application.csproj
+index 9d8b378..2c9a450 100644
+--- a/src/LabEquipment.Application/LabEquipment.Application.csproj
++++ b/src/LabEquipment.Application/LabEquipment.Application.csproj
+@@ -1,6 +1,7 @@
+ <Project Sdk="Microsoft.NET.Sdk">
+ 
+   <PropertyGroup>
++    <Description>Use cases and contracts of the lab equipment service.</Description>
+     <!-- Doc comments feed the OpenAPI document; not every public member needs one. -->
+     <GenerateDocumentationFile>true</GenerateDocumentationFile>
+     <NoWarn>$(NoWarn);CS1591</NoWarn>
+exit: 0

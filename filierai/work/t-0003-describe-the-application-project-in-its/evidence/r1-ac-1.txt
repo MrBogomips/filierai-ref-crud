@@ -1,0 +1,3 @@
+$ dotnet msbuild src/LabEquipment.Application/LabEquipment.Application.csproj -getProperty:Description
+Use cases and contracts of the lab equipment service.
+exit: 0
