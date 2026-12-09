@@ -208,9 +208,18 @@ public sealed class InstrumentEndpointsTests(ApiFactory factory) : IClassFixture
     [Fact]
     public async Task Post_with_a_manufacturer_too_long_returns_a_validation_problem()
     {
-        var site = await _client.CreateSite();
+        // Its own host, on a private in-memory SQLite database kept alive by this connection and migrated at startup.
+        var connectionString = $"Data Source={Unique.Name("lab")};Mode=Memory;Cache=Shared";
+        await using var keepAlive = new Microsoft.Data.Sqlite.SqliteConnection(connectionString);
+        await keepAlive.OpenAsync(TestContext.Current.CancellationToken);
+        await using var host = new Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory<Program>()
+            .WithWebHostBuilder(builder => builder
+                .UseSetting("ConnectionStrings:LabEquipment", connectionString)
+                .UseSetting("Database:MigrateOnStartup", "true"));
+        using var client = host.CreateClient();
+        var site = await client.CreateSite();
 
-        using var response = await _client.Post("/instruments", new
+        using var response = await client.Post("/instruments", new
         {
             name = Unique.Name("instrument"),
             serialNumber = Unique.Name("SN"),
