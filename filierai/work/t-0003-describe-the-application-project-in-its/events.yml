@@ -31,3 +31,22 @@
     rules:
       - fr-dependencies
     proposed: medium
+- seq: 4
+  at: 2026-12-09T23:06:27Z
+  type: threshold-confirmed
+  outcome: approved
+  actor: person:maintainer
+  data:
+    threshold: medium
+- seq: 5
+  at: 2026-12-09T23:06:27Z
+  type: chain-changed
+  actor: tool
+  reason: treatment of threshold medium
+  data:
+    chain:
+      - analysis
+      - specification
+      - implementation
+      - review
+      - merge
