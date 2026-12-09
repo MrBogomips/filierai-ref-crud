@@ -375,3 +375,21 @@
   actor: supervisor
   data:
     subject: phase
+- seq: 37
+  at: 2026-12-09T23:32:50Z
+  type: approval
+  phase: human-review
+  round: 2
+  outcome: rejected
+  actor: person:maintainer
+  reason: "The test departs from patterns/endpoint-test: bring it back to the class's ApiFactory fixture. My earlier request was wrong."
+  data:
+    subject: phase
+- seq: 38
+  at: 2026-12-09T23:32:50Z
+  type: phase-ended
+  phase: human-review
+  round: 2
+  outcome: failed
+  actor: tool
+  reason: "the approval was rejected: The test departs from patterns/endpoint-test: bring it back to the class's ApiFactory fixture. My earlier request was wrong."
