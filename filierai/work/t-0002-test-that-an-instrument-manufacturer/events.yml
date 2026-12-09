@@ -431,3 +431,11 @@
   round: 3
   outcome: passed
   actor: supervisor
+- seq: 43
+  at: 2026-12-09T23:34:37Z
+  type: phase-started
+  phase: review
+  round: 3
+  actor: supervisor
+  data:
+    cause: chain
