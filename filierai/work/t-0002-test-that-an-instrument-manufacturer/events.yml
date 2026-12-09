@@ -528,3 +528,11 @@
   round: 3
   outcome: passed
   actor: supervisor
+- seq: 52
+  at: 2026-12-09T23:37:53Z
+  type: phase-started
+  phase: merge
+  round: 3
+  actor: supervisor
+  data:
+    cause: chain
