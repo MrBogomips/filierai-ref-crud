@@ -2,7 +2,7 @@
 format: "0.1"
 taxonomy: "0.5"
 plugins:
-  - {name: eng-skills, version: 0.10.0, contract: "0.3", status: ok}
+  - {name: eng-skills, version: 0.11.0, contract: "0.3", status: ok}
   - {name: ui-skills, version: null, contract: null, status: not-installed}
   - {name: sec-skills, version: 0.1.0, contract: "0.3", status: ok}
   - {name: ops-skills, version: 0.1.0, contract: "0.3", status: ok}
