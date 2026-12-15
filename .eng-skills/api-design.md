@@ -1,9 +1,4 @@
-# Tailoring: api-design
-
-How this project designs and guards its API contract. Read by the `api-design` skill, the `api-reviewer` agent
-and the project's copy of `api_contract.py` (the `api-config` block). Edit the values, keep the keys.
-
-```api-config
+---
 # API style. This version of the skill supports rest (OpenAPI).
 style: rest
 # Where the contract comes from: code (generated from the code at build time, committed) or file (written
@@ -34,7 +29,12 @@ pattern_refs: filierai/patterns
 adr_dir: docs/adr
 # Language of the documents this skill writes.
 language: en
-```
+---
+
+# Tailoring: api-design
+
+How this project designs and guards its API contract. Read by the `api-design` skill, the `api-reviewer` agent
+and the project's copy of `api_contract.py` (the `api-config` block). Edit the values, keep the keys.
 
 ## Notes
 
