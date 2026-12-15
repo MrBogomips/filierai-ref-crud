@@ -21,7 +21,8 @@
       "source": {
         "source": "github",
         "repo": "MrBogomips/sec-skills",
-        "sha": "3ceb5360764739c2b404b872525447ccd26b382a"
+        "ref": "sec-skills--v0.2.0",
+        "sha": "189d8fd55681554e3892e2a7b75f49d7a2649f48"
       }
     },
     {
@@ -30,7 +31,8 @@
       "source": {
         "source": "github",
         "repo": "MrBogomips/ops-skills",
-        "sha": "0bc942c41cdbad6051a52c8355d377666e0c68c3"
+        "ref": "ops-skills--v0.2.0",
+        "sha": "702acd0435581e93a1674b7b9a8bdc42b8d9f523"
       }
     }
   ]

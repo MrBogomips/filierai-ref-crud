@@ -10,6 +10,7 @@
   "enabledPlugins": {
     "eng-skills@filierai-ref-crud": true,
     "sec-skills@filierai-ref-crud": true,
-    "ops-skills@filierai-ref-crud": true
+    "ops-skills@filierai-ref-crud": true,
+    "eng-skills@mrbogomips": false
   }
 }

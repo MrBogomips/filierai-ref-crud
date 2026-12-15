@@ -4,7 +4,7 @@ sdk_roll_forward: latestFeature
 sources:
   - {key: nuget.org, url: "https://api.nuget.org/v3/index.json", origin: setup, decision: null}
 script: .sec-skills/scripts/supply_chain.py
-script_version: "0.2.0"
+script_version: "0.3.0"
 ---
 
 # Supply chain tailoring
